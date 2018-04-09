@@ -98,8 +98,63 @@ main (void)
 }
 ```
 
-## do-while loop
-The _do-while_ is a variation on the while-loop in which the code inside the loop is always executed at least once.
+## do...while-loop
+The _do...while-loop_ is a variation on the while-loop in which the code inside the loop is always executed at least once. The syntax for a do...while-loop is as follows:
+
+```c
+do 
+{
+  statements;
+} while (condition);
+```
+
+To understand the difference between the do...while and while-loop, consider the following code:`
+
+```c
+int i = 0;
+int j = 0;
+do
+{
+  j = 1;
+} while (i > 0);
+printf("%d\n", j);
+```
+
+```c
+int i = 0;
+int j = 0;
+while (i > 0)
+{
+  j = 1;
+}
+printf("%d\n", j);
+```
+Whereas the first example will print `1`, the second example will print `0`, since the code inside the while-loop will not be executed.
+
+### If-statement
+To execute code only when some condition is satisfied, use the _if-statement_. The if-statement has the following syntax:
+
+```c
+if (condition)
+{
+  statements;
+}
+```
+
+Optionally, the if-statement may be extended by including `elif` and `else` statements:
+
+```c
+if (condition_0)
+{
+  statements0;
+} elif (condition_1) {
+  statements1;
+} else {
+  statements2;
+}
+```
+
+Here, `statements0` will be executed if condition_0 is true. If `condition_0` is not true and `condition_1` is true, then `statements1` will be executed. If both `condition_0` and `condition_1` are false, then `statements2` will be executed.
 
 ## An example program
 
@@ -112,8 +167,25 @@ Consider the following the program, which calculates 1/n! for a specified value 
 int
 factorial (int n)
 {
-  result = 1;
-  for i
+  int result = 1;
+  int i;
+  for (i=n;i>=1;i--)
+  {
+    result *= i;
+  }
+  return result;
 }
 
+// Test the factorial function
+int
+main (void)
+{
+  // test a small value
+  int test_val = 5;
+  printf("%d\n", factorial(test_val));
+
+  // test a larger value
+  test_val = 17
+  printf("%d\n", factorial(test_val));
+}
 
