@@ -33,4 +33,10 @@ C includes a number of built-in data types. The _exact_ definition of each data 
 
 | Data type | description |
 | ---------- | ----------- |
-| int | Signed 16-bit integer (or greater), which can hold values between -1×2<sup>15</sup> and 1×2<sup>15 (-32767 and 32767) |
+| int | Signed 16-bit integer (or greater), which can hold values between -1×2<sup>15</sup> and 1×2<sup>15</sup> (-32767 and 32767) |
+| char | An integer type that can contain the basic character set; typically 8 bits or larger |
+| float | A floating point number. Typically 32 bits. |
+| double | A floating point number, able to represent at least as many value as float. Typically 64 bits. |
+| void | An "empty" data type |
+
+
