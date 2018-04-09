@@ -50,30 +50,56 @@ b = (float) a;
 C enables the programmer to include multiple types of loops, including the _for-loop_, the _while-loop_, and the _do...while-loop_.
 
 ### for-loop
-The for loop has the following syntax:
+_For-loops_ may be used to iterate over a series of values. The for-loop has the following syntax:
 ```c
 for (initialization; condition; increment) {
-   statements
+   statements;
 }
 ```
 
-Here, `initialization`, `condition`, and `increment` should be replaced with relevant values.  For example, we could compute the sum of the first 100 integers
+Here, `initialization`, `condition`, and `increment` should be replaced with relevant values.  For example, we could compute the sum of the first 100 integers:
 
 ```c
 int i;
 int n = 100; // The number of times to go through the loop
 int sum = 0;
-for (i=0;i<n;i++) {
+for (i=0;i<n;i++)
+{
   sum += i;
 }
+printf("%d\n", sum);
 ```
 
 ## while-loop
-The while loop continues to run as long as a specified condition is true. It has the following syntax:
+The _while-loop_ continues to run as long as a specified condition is true. In contrast to the for-loop, it is more commonly used when the number of iterations is not known in advance. The while-loop has the following syntax:
 
 ```c
-while (condition
+while (condition)
+{
+  statements;
+}
 ```
+
+For example, we could use a while loop to compute the first power of two that is greater than 1000:
+
+```c
+#include <math.h>
+#include <stdio.h>
+
+int
+main (void)
+{
+  int exponent = 0;
+  while (pow(2,exponent) <= 1000)
+  {
+    exponent++;
+  }
+  printf("%d\n", exponent);
+}
+```
+
+## do-while loop
+The _do-while_ is a variation on the while-loop in which the code inside the loop is always executed at least once.
 
 ## An example program
 
@@ -86,7 +112,7 @@ Consider the following the program, which calculates 1/n! for a specified value 
 int
 factorial (int n)
 {
-  result = 1
+  result = 1;
   for i
 }
 
