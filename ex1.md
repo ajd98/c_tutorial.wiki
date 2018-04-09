@@ -39,4 +39,55 @@ C includes a number of built-in data types. The _exact_ definition of each data 
 | double | A floating point number, able to represent at least as many value as float. Typically 64 bits. |
 | void | An "empty" data type |
 
+A variable of one data type may be converted to another data type by casting, for example as follows:
+
+```c
+int a = 1;
+float b;
+b = (float) a;
+```
+## Loops and Conditionals
+C enables the programmer to include multiple types of loops, including the _for-loop_, the _while-loop_, and the _do...while-loop_.
+
+### for-loop
+The for loop has the following syntax:
+```c
+for (initialization; condition; increment) {
+   statements
+}
+```
+
+Here, `initialization`, `condition`, and `increment` should be replaced with relevant values.  For example, we could compute the sum of the first 100 integers
+
+```c
+int i;
+int n = 100; // The number of times to go through the loop
+int sum = 0;
+for (i=0;i<n;i++) {
+  sum += i;
+}
+```
+
+## while-loop
+The while loop continues to run as long as a specified condition is true. It has the following syntax:
+
+```c
+while (condition
+```
+
+## An example program
+
+Consider the following the program, which calculates 1/n! for a specified value of n, and prints the value to standard output.
+
+```c
+#include <stdio.h>
+
+// Calculate the factorial of an integer.
+int
+factorial (int n)
+{
+  result = 1
+  for i
+}
+
 
