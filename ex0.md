@@ -81,5 +81,26 @@ Then, type the following to run the program:
 
 You should see "Hello, world!" printed to your terminal.
 
+## Compiling with Make
+
+In larger projects, compilation can necessitate the use of many commands to separately compile source files and combine them to create a program. Rather than typing out all of these commands each time you wish to compile, a `Makefile` can be used instead.  A `Makefile`, such as that already found in your `ex0` directory, offers a series of rules for compiling files. These rules are of the form
+
+```Makefile
+<output file>:
+	<command to create output file>
+```
+
+where the text and angle brackets are replaced with appropriate values.  For example, we can write a rule for compiling `helloworld` from `helloworld.c` using the same command as we first used to compile `helloworld`:
+
+```Makefile
+helloworld:
+	gcc helloworld.c -o helloworld
+```
+
+This rule says that to compile `helloworld`, the command `gcc helloworld.c -o helloworld` should be run. To use the rule, you can type `make helloworld` from the command line; `make` will automatically look through `Makefile` for a corresponding rule and execute the relevant command.
+
+It is also worth noting that `make` aims to avoid unnecessary re-compilation of files.  If the target file already exists and has a later time stamp than the source files, `make` will skip compilation of that target.
+
+
 
 
