@@ -277,7 +277,7 @@ Try the following practice problems to get used to writing C code.  If you get s
 ## Problem 1: sums
 Write a function that calculates the sum:
 
-1 + 1/2 + 1/4 + 1/9 + 1/16 + ... + 1/n<sup>2</sup>
+1 + 1/4 + 1/9 + 1/16 + ... + 1/n<sup>2</sup>
 
 Find the value of the sum for n=10000.  What do you get if you multiply the value of this sum by 6 and take the square root? (Note that you can use the `sqrt` function by adding `#include <math.h>` to the top of your source file.  When you compile with gcc, add the `-lm` flag to include libmath.)
 
