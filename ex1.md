@@ -1,6 +1,12 @@
 # Exercise 1: C variables and functions
 
-Like many programming languages, C enables the programmer to include variables, which can represent arbitrary values, and functions, which encapsulate some specific task. The C programming language is specific about the _data type_ of each variable including the return type of a function and the types of a function's arguments. The data type of a variable must be declared before using the variable. Optionally, the value of the variable may be set when the variable is declared.  For example, both of the following are valid C:
+Like many programming languages, C enables the programmer to include variables, which can represent arbitrary values, and functions, which encapsulate some specific task. The C programming language is specific about the _data type_ of each variable including the return type of a function and the types of a function's parameters. The data type of a variable must be declared before using the variable. Variable declarations consist of the type of the variable, followed by the name of the variable. For example, the follow creates a variable named `my_variable` of type `int` (an integer):
+
+```c
+int my_variable;
+```
+
+Optionally, the value of the variable may be set when the variable is declared.  Both of the following are valid C:
 
 ```c
 int a;
@@ -26,6 +32,8 @@ my_func(int a, int b, int c)
   return a + b*c;
 }
 ```
+
+The above code indicates that the function takes three integer arguments and returns an integer.
 
 ## Data types
 
@@ -63,8 +71,7 @@ Here, `initialization`, `condition`, and `increment` should be replaced with rel
 int i;
 int n = 100; // The number of times to go through the loop
 int sum = 0;
-for (i=0;i<n;i++)
-{
+for (i=0;i<n;i++) {
   sum += i;
 }
 printf("%d\n", sum);
@@ -74,8 +81,7 @@ printf("%d\n", sum);
 The _while-loop_ continues to run as long as a specified condition is true. In contrast to the for-loop, it is more commonly used when the number of iterations is not known in advance. The while-loop has the following syntax:
 
 ```c
-while (condition)
-{
+while (condition) {
   statements;
 }
 ```
@@ -90,8 +96,7 @@ int
 main (void)
 {
   int exponent = 0;
-  while (pow(2,exponent) <= 1000)
-  {
+  while (pow(2,exponent) <= 1000) {
     exponent++;
   }
   printf("%d\n", exponent);
@@ -102,8 +107,7 @@ main (void)
 The _do...while-loop_ is a variation on the while-loop in which the code inside the loop is always executed at least once. The syntax for a do...while-loop is as follows:
 
 ```c
-do 
-{
+do {
   statements;
 } while (condition);
 ```
@@ -135,8 +139,7 @@ Whereas the first example will print `1`, the second example will print `0`, sin
 To execute code only when some condition is satisfied, use the _if-statement_. The if-statement has the following syntax:
 
 ```c
-if (condition)
-{
+if (condition) {
   statements;
 }
 ```
@@ -144,8 +147,7 @@ if (condition)
 Optionally, the if-statement may be extended by including `elif` and `else` statements:
 
 ```c
-if (condition_0)
-{
+if (condition_0) {
   statements0;
 } elif (condition_1) {
   statements1;
@@ -163,7 +165,7 @@ Consider the following the program, which calculates 1/n! for a specified value 
 ```c
 #include <stdio.h>
 
-// Calculate the factorial of an integer.
+// Calculate the factorial of a non-negative integer.
 int
 factorial (int n)
 {
@@ -180,12 +182,71 @@ factorial (int n)
 int
 main (void)
 {
-  // test a small value
-  int test_val = 5;
-  printf("%d\n", factorial(test_val));
-
-  // test a larger value
-  test_val = 17
-  printf("%d\n", factorial(test_val));
+  // test some values
+  int i;
+  for (i=1;i<=20;i++) {
+    printf("%d! = %d\n", i, factorial(i));
+  }
 }
+```
+Try compiling and running the above program.  You should see something like the following:
+
+```
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+7! = 5040
+8! = 40320
+9! = 362880
+10! = 3628800
+11! = 39916800
+12! = 479001600
+13! = 1932053504
+14! = 1278945280
+15! = 2004310016
+16! = 2004189184
+17! = -288522240
+18! = -898433024
+19! = 109641728
+20! = -2102132736
+```
+
+The first few values look correct, but how could 17! be negative?  In fact, the result for each number greater than 12 appears to be wrong.
+
+The problem that we encountered is an _overflow_, meaning that the size of the result is greater than the maximum value that the `int` type can represent.  On the machine on which this code was run, the default size for an `int` is 32 bits, corresponding to a maximum value of 2<sup>31</sup>-1 = 2147483647, which is less than n! for n > 12. As per the C standard referenced above, when the value of an operation exceeds the maximum size of the `int`, the value is wrapped back around to the minimum value of the `int`; this is how we end up with negative results.
+
+We can fix the overflow by using a different data type. In addition to the `int`, a type exists called the `long int`, which also stores integer values but can (typically) store larger values than the normal `int`.  The `long int` is guaranteed to represent values between 2<sup>31</sup>-1 and -(2<sup>31</sup>-1), and it may be able to represent larger values (on my machine it represents values between 2<sup>63</sup>-1 and -(2<sup>63</sup>-1)).  To be sure that we can represent 20!, we actually need yet another type: the `long long int`, which is guaranteed to represent values between -(2<sup>63</sup>-1) and 2<sup>63</sup>-1, a range than includes 20!. We can modify our code as follows:
+
+```c
+#include <stdio.h>
+
+// Calculate the factorial of a non-negative integer.
+long long int
+factorial (int n)
+{
+  long long int result = 1;
+  int i;
+  for (i=n;i>=1;i--)
+  {
+    result *= i;
+  }
+  return result;
+}
+
+// Test the factorial function
+int
+main (void)
+{
+  // test some values
+  int i;
+  for (i=1;i<=20;i++) {
+    printf("%d! = %lld\n", i, factorial(i));
+  }
+}
+```
+
+Note that the data type of the `factorial` function changed, along with the type of `result`. In addition, the format specifier for `printf` is now `%lld`, indicating a `long long int`.
 
