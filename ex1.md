@@ -279,7 +279,8 @@ Recall that an integer `p` is called prime if for each positive integer `d` < `p
 Lothar Collatz conjectured that starting from any positive integer `n`, the sequence generated as follows will eventually reach `1`:
 
 a<sub>n+1</sub> = a<sub>n</sub>/2 if a<sub>n</sub> is even
-                  3*a<sub>n</sub>+1 if a<sub>n</sub> is odd.
+
+a<sub>n+1</sub> 3×a<sub>n</sub>+1 if a<sub>n</sub> is odd.
 
 For example, the sequence starting with 7 is:
 
