@@ -271,15 +271,18 @@ Note that the data type of the `factorial` function changed, along with the type
 20! = 2432902008176640000
 ```
 # Practice 
+
+Try the following practice problems to get used to writing C code.  If you get stuck, try searching online for help (this is an invaluable skill in coding!).  You can also check the `ex1/answers` directory for working example code.
+
 ## Problem 1: sums
 Write a function that calculates the sum:
 
 1 + 1/2 + 1/4 + 1/9 + 1/16 + ... + 1/n<sup>2</sup>
 
-Find the value of the sum for n=10000.  What do you get if you multiply the value of this sum by 6 and take the square root?
+Find the value of the sum for n=10000.  What do you get if you multiply the value of this sum by 6 and take the square root? (Note that you can use the `sqrt` function by adding `#include <math.h>` to the top of your source file.  When you compile with gcc, add the `-lm` flag to include libmath.)
 
 ## Problem 2: prime numbers
-Recall that an integer `p`>1 is called prime if for each positive integer `d` < `p`, `p` is not divisible by `d` unless `d` = 1 (note that 1 is not prime).  Write a function `is_prime` that takes an `int` as an argument and returns `1` if the argument is prime and returns `0` otherwise. Use your function to calculate the first 1000 prime numbers and print them to the terminal.
+Recall that an integer `p`>1 is called prime if for each positive integer `d` < `p`, `p` is not divisible by `d` unless `d` = 1 (note that 1 is not prime).  Write a function `is_prime` that takes an `int` as an argument and returns `1` if the argument is prime and returns `0` otherwise. Use your function to calculate the first 10000 prime numbers and print them to the terminal.
 
 ## Problem 3: The Collatz Conjecture
 Lothar Collatz conjectured that starting from any positive integer `n`, the sequence generated as follows will eventually reach `1`:
@@ -294,7 +297,7 @@ For example, the sequence starting with 7 is:
 
 Though the conjecture has been demonstrated to be true by computational means for up to very large `n`, a full proof remains elusive.
 
-Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`. Use your function to show that the Collatz conjecture holds for integers `n` with 0 < `n` < 1e+4.
+Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`. Use your function to show that the Collatz conjecture holds for integers `n` with 0 < `n` < 1e+6.
 
 ## Extra problem
 If you are curious why someone might use C rather than Python, trying solving the above problems and Python, and see how much longer the code takes to run (you can use the `time` command included with most *nix distributions to do so).
