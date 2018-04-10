@@ -117,8 +117,7 @@ To understand the difference between the do...while and while-loop, consider the
 ```c
 int i = 0;
 int j = 0;
-do
-{
+do {
   j = 1;
 } while (i > 0);
 printf("%d\n", j);
@@ -127,8 +126,7 @@ printf("%d\n", j);
 ```c
 int i = 0;
 int j = 0;
-while (i > 0)
-{
+while (i > 0) {
   j = 1;
 }
 printf("%d\n", j);
@@ -248,5 +246,30 @@ main (void)
 }
 ```
 
-Note that the data type of the `factorial` function changed, along with the type of `result`. In addition, the format specifier for `printf` is now `%lld`, indicating a `long long int`.
+Note that the data type of the `factorial` function changed, along with the type of `result`. In addition, the format specifier for `printf` is now `%lld`, indicating a `long long int`. Compiling and running the above code should give the following result:
+
+```
+1! = 1
+2! = 2
+3! = 6
+4! = 24
+5! = 120
+6! = 720
+7! = 5040
+8! = 40320
+9! = 362880
+10! = 3628800
+11! = 39916800
+12! = 479001600
+13! = 6227020800
+14! = 87178291200
+15! = 1307674368000
+16! = 20922789888000
+17! = 355687428096000
+18! = 6402373705728000
+19! = 121645100408832000
+20! = 2432902008176640000
+```
+
+
 
