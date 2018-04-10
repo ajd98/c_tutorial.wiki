@@ -286,7 +286,7 @@ For example, the sequence starting with 7 is:
 
 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1, ...
 
-Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`.
+Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`. Use your function to show that the Collatz conjecture holds for integers `n` with 0 < `n` < 1e+4.
 
 ## Bonus problem
 If you are curious why someone might use C rather than Python, trying solving the above problems and Python, and see how much longer the code takes to run (you can use the `time` command included with most *nix distributions to do so).
