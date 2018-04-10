@@ -271,11 +271,17 @@ Note that the data type of the `factorial` function changed, along with the type
 20! = 2432902008176640000
 ```
 # Practice 
+## Problem 1: sums
+Write a function that calculates the sum:
 
-## Problem 1: prime numbers
+1 + 1/2 + 1/4 + 1/9 + 1/16 + ... + 1/n^2
+
+Find the value of the sum for n=10000.  What do you get if you multiply the value of this sum by 6 and take the square root?
+
+## Problem 2: prime numbers
 Recall that an integer `p` is called prime if for each positive integer `d` < `p`, `p` is not divisible by `d` unless `d` = 1.  Write a function `is_prime` that takes an `int` as an argument and returns `1` if the argument is prime and returns `0` otherwise. Use your function to calculate the first 1000 prime numbers and print them to the terminal.
 
-## Problem 2: The Collatz Conjecture
+## Problem 3: The Collatz Conjecture
 Lothar Collatz conjectured that starting from any positive integer `n`, the sequence generated as follows will eventually reach `1`:
 
 a<sub>n+1</sub> = a<sub>n</sub>/2 if a<sub>n</sub> is even
@@ -288,7 +294,7 @@ For example, the sequence starting with 7 is:
 
 Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`. Use your function to show that the Collatz conjecture holds for integers `n` with 0 < `n` < 1e+4.
 
-## Bonus problem
+## Extra problem
 If you are curious why someone might use C rather than Python, trying solving the above problems and Python, and see how much longer the code takes to run (you can use the `time` command included with most *nix distributions to do so).
 
 
