@@ -158,7 +158,7 @@ Here, `statements0` will be executed if condition_0 is true. If `condition_0` is
 
 ## An example program
 
-Consider the following the program, which calculates 1/n! for a specified value of n, and prints the value to standard output.
+Consider the following the program, which calculates n! for a specified value of n, and prints the value to standard output.
 
 ```c
 #include <stdio.h>
@@ -270,6 +270,24 @@ Note that the data type of the `factorial` function changed, along with the type
 19! = 121645100408832000
 20! = 2432902008176640000
 ```
+# Practice 
+
+## Problem 1: prime numbers
+Recall that an integer `p` is called prime if for each positive integer `d` < `p`, `p` is not divisible by `d` unless `d` = 1.  Write a function `is_prime` that takes an `int` as an argument and returns `1` if the argument is prime and returns `0` otherwise. Use your function to calculate the first 1000 prime numbers and print them to the terminal.
+
+## Problem 2: The Collatz Conjecture
+Lothar Collatz conjectured that starting from any positive integer `n`, the sequence generated as follows will eventually reach `1`:
+
+a<sub>n+1</sub> = a<sub>n</sub>/2 if a<sub>n</sub> is even, or 3*a<sub>n</sub>+1 if a<sub>n</sub> is odd.
+
+For example, the sequence starting with 7 is:
+
+7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1, ...
+
+Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`.
+
+## Bonus problem
+If you are curious why someone might use C rather than Python, trying solving the above problems and Python, and see how much longer the code takes to run (you can use the `time` command included with most *nix distributions to do so).
 
 
 
