@@ -274,12 +274,12 @@ Note that the data type of the `factorial` function changed, along with the type
 ## Problem 1: sums
 Write a function that calculates the sum:
 
-1 + 1/2 + 1/4 + 1/9 + 1/16 + ... + 1/n^2
+1 + 1/2 + 1/4 + 1/9 + 1/16 + ... + 1/n<sup>2</sup>
 
 Find the value of the sum for n=10000.  What do you get if you multiply the value of this sum by 6 and take the square root?
 
 ## Problem 2: prime numbers
-Recall that an integer `p` is called prime if for each positive integer `d` < `p`, `p` is not divisible by `d` unless `d` = 1.  Write a function `is_prime` that takes an `int` as an argument and returns `1` if the argument is prime and returns `0` otherwise. Use your function to calculate the first 1000 prime numbers and print them to the terminal.
+Recall that an integer `p`>1 is called prime if for each positive integer `d` < `p`, `p` is not divisible by `d` unless `d` = 1 (note that 1 is not prime).  Write a function `is_prime` that takes an `int` as an argument and returns `1` if the argument is prime and returns `0` otherwise. Use your function to calculate the first 1000 prime numbers and print them to the terminal.
 
 ## Problem 3: The Collatz Conjecture
 Lothar Collatz conjectured that starting from any positive integer `n`, the sequence generated as follows will eventually reach `1`:
@@ -291,6 +291,8 @@ a<sub>n+1</sub> = 3×a<sub>n</sub>+1 if a<sub>n</sub> is odd.
 For example, the sequence starting with 7 is:
 
 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1, ...
+
+Though the conjecture has been demonstrated to be true by computational means for up to very large `n`, a full proof remains elusive.
 
 Write a function `collatz_stopping_time` that takes an integer `n` and computes the length of the Collatz sequence starting from `n` before first reaching `1`.  For example, `collatz_stopping_time(1)` should return `0`, while `collatz_stopping_time(4)` should return `2`. Use your function to show that the Collatz conjecture holds for integers `n` with 0 < `n` < 1e+4.
 
