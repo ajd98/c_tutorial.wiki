@@ -21,5 +21,53 @@ We can think of memory being laid out as a very large array of ones and zeros, e
      ...    00000000
 ```
 
+You won't usually see memory addresses written as decimals, like they are in the above example. Instead, you will see them written in [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal). The prefix "0x" emphasizes that the values are base-16.
+
+```
+       address    |-byte-|
+0x000000000000    00000000
+0x000000000001    00000000
+           ...    00000000
+0x000000000009    00000000
+0x00000000000a    00000000
+0x00000000000b    00000000
+0x00000000000c    00000000
+0x00000000000d    00000000
+0x00000000000e    00000000
+0x000000000010    00000000
+0x000000000011    00000000
+           ...
+0x7ffce8f78a2c    00000000
+0x7ffce8f78a2d    00000000
+0x7ffce8f78a2e    00000000
+0x7ffce8f78a30    00000000
+           ...
+```
+
+Let's say I declare a `char`, which is typically 1 byte, and assign a value of `'a'`, which corresponds to a numerical value of 61: `char my_character = 'a';`. I can find the memory address of `my_character` using the `&` operator:
+
+```
+printf("%p\n", &my_character);
+```
+
+(Note that the `%p` format specifier is used for printing memory addresses.) When executed, the above code gave me the following output:
+
+```
+0x7ffce8f78a2c
+```
+
+If I were to look at the specified address, I would see something like the following:
+
+```
+       address    |-byte-|
+           ...
+0x7ffce8f78a2b    00110001
+0x7ffce8f78a2c    00111101  <- the char I declared; note that 00111101 is 61 in binary.
+0x7ffce8f78a2d    00001011  <- "junk" values; this memory is just some unknown part of my program.
+0x7ffce8f78a2e    00000000
+0x7ffce8f78a30    00000000
+           ...
+```
+
 ## The stack and the heap
 
