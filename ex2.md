@@ -34,12 +34,14 @@ You won't usually see memory addresses written as decimals, like they are in the
 0x00000000000c    00000000
 0x00000000000d    00000000
 0x00000000000e    00000000
+0x00000000000f    00000000
 0x000000000010    00000000
 0x000000000011    00000000
            ...
 0x7ffce8f78a2c    00000000
 0x7ffce8f78a2d    00000000
 0x7ffce8f78a2e    00000000
+0x7ffce8f78a2f    00000000
 0x7ffce8f78a30    00000000
            ...
 ```
@@ -65,7 +67,7 @@ If I were to look at the specified address, I would see something like the follo
 0x7ffce8f78a2c    00111101  <- the char I declared; note that 00111101 is 61 in binary.
 0x7ffce8f78a2d    00001011  <- "junk" values; this memory is just some unknown part of my program.
 0x7ffce8f78a2e    00000000
-0x7ffce8f78a30    00000000
+0x7ffce8f78a2f    00000000
            ...
 ```
 
