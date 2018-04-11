@@ -71,3 +71,6 @@ If I were to look at the specified address, I would see something like the follo
 
 ## The stack and the heap
 
+Memory in C programs can be divided into two categories: the _stack_ and the _heap_.  Stack memory is allocated when you declare a variable, and it is automatically freed for reuse when the function in which the variable was declared returns. Heap memory is allocated when the programmer specifically asks for a block of raw memory, which can be done using the `malloc` (memory allocate) command, included in `stdlib.h`. Whereas stack memory is automatically freed, heap memory must be manually freed using the `free` command.  
+
+## Pointers
