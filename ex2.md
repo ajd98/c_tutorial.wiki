@@ -116,7 +116,7 @@ n_elements = 10;
 int* my_array = (int*)malloc(n_elements*sizeof(int));
 ```
 
-The above code creates `my_array`, which is a pointer to an `int`. The value of `my_array` is set to the expression on the right hand size of the `=` sign, which we can break down piece-by-piece. First, the `sizeof` function calculates the size (in bytes) of the specified type. On my machine, the `int` is 32-bits, so `sizeof(int)` returns `4` (since there are 8 bits per byte). Multiplying `sizeof(int)` by `n_elements` gives the size of the block of memory needed to store `n_elements` values of type `int`: in my case, 40 bytes.  We pass this size to the `malloc` command, which allocates the desired amount of memory and returns the memory address of the start of the block of memory. We write `(int*)` to cast the memory address to such that it's type is "pointer to an `int`", and we assign that value to the pointer `my_array`.
+The above code creates `my_array`, which is a pointer to an `int`. The value of `my_array` is set to the expression on the right hand size of the `=` sign, which we can break down piece-by-piece. First, the `sizeof` function calculates the size (in bytes) of the specified type. On my machine, the `int` is 32-bits, so `sizeof(int)` returns `4` (since there are 8 bits per byte). Multiplying `sizeof(int)` by `n_elements` gives the size of the block of memory needed to store `n_elements` values of type `int`: in my case, 40 bytes.  We pass this size to the `malloc` command, which allocates the desired amount of memory and returns the memory address of the start of the block of memory. We write `(int*)` to cast the memory address such that its type is "pointer to an `int`", and we assign that value to the pointer `my_array`.
 
 
 
