@@ -73,6 +73,50 @@ If I were to look at the specified address, I would see something like the follo
 
 ## The stack and the heap
 
-Memory in C programs can be divided into two categories: the _stack_ and the _heap_.  Stack memory is allocated when you declare a variable, and it is automatically freed for reuse when the function in which the variable was declared returns. Heap memory is allocated when the programmer specifically asks for a block of raw memory, which can be done using the `malloc` (memory allocate) command, included in `stdlib.h`. Whereas stack memory is automatically freed, heap memory must be manually freed using the `free` command.  
+Memory in C programs can be divided into two categories: the _stack_ and the _heap_.  Stack memory is allocated when you declare a variable, and it is automatically freed for reuse when the function in which the variable was declared returns. Heap memory is allocated when the programmer specifically asks for a block of raw memory, which can be done using the `malloc` (memory allocate) function, included in `stdlib.h`. Whereas stack memory is automatically freed, heap memory must be manually freed using the `free` function.  The `malloc` function returns the address of the block of raw memory; this address should be stored in a _pointer_.
 
 ## Pointers
+
+Pointers are types of variables that hold a memory address.  When we write C code, we also include extra information that tells the computer how to interpret the memory address--for example, whether the memory holds `int`, `float`, or other values. The syntax to declare a pointer is to give the type of whatever is stored at the memory address followed by a `*` symbol. For example, the following code declares a pointer called `my_pointer`, with which we intend to store the memory address of an `int`:
+
+```c
+int* my_pointer;
+```
+Similarly, we could declare a pointer to other types:
+
+```c
+float* my_float_pointer;
+double* my_double_pointer;
+char* my_character_pointer;
+void* my_void_pointer;
+int** my_pointer_to_a_pointer_to_an_int;
+```
+
+Declaring a pointer as shown above does _not_ allocate memory at the location to which the pointer points; the pointer current stores a "junk" value. We can use the "address of" operator to set the value of `my_pointer` to a valid memory address:
+
+```c
+int* my_pointer;
+int some_value = 4;
+my_pointer = &some_value;
+```
+
+Now, `my_pointer` stores the memory address of the variable `some_value`. To be clear, `my_pointer` now has a value such as `0x7ffda5f660dc`. To obtain the value stored at that memory address, we need to _dereference_ the pointer, which can be done using either of the following syntaxes:
+
+```c
+*my_pointer;
+my_pointer[0];
+```
+
+Thus, writing `printf("%d\n", my_pointer[0]);` would result in `4` being printed to the terminal.
+
+Rather than just pointing to a single value, a pointer can point to an entire block of memory. Suppose we do the following:
+
+```c
+n_elements = 10;
+int* my_array = (int*)malloc(n_elements*sizeof(int));
+```
+
+The above code creates `my_array`, which is a pointer to an `int`. The value of `my_array` is set to the expression on the right hand size of the `=` sign, which we can break down piece-by-piece. First, the `sizeof` function calculates the size (in bytes) of the specified type. On my machine, the `int` is 32-bits, so `sizeof(int)` returns `4` (since there are 8 bits per byte). Multiplying `sizeof(int)` by `n_elements` gives the size of the block of memory needed to store `n_elements` values of type `int`: in my case, 40 bytes.  We pass this size to the `malloc` command, which allocates the desired amount of memory and returns the memory address of the start of the block of memory. We write `(int*)` to cast the memory address to such that it's type is "pointer to an `int`", and we assign that value to the pointer `my_array`.
+
+
+
