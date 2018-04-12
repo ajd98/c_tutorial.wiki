@@ -192,3 +192,11 @@ main (void)
 }
 ```
 
+Take note of the following:
+* The function `vector_add` returns type `void`. Since the function stores its output in one of its arguments (`c`), it does not need to return a value.
+* When we allocate memory, it is important to check that memory allocation was successful. If memory was not available, `malloc` will return a `NULL` pointer, for which we explicitly check.
+* If memory allocation fails, we can print to `stderr` rather than `stdout` by using the `fprintf` function together with `stderr` as an argument.  
+* If memory allocation fails, we force the program to exit using `exit(EXIT_FAILURE)`, which tells the system that the program did not complete correctly.
+* After we are done with `a`, `b`, and `c`, we free the associated memory. Failure to free memory may cause a memory leak, in which a program continually consumes more memory. This is a bad thing!
+
+
