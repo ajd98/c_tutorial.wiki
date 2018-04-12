@@ -155,18 +155,18 @@ main (void)
   int* a = (int*)malloc(length*sizeof(int));
   // Check that memory was successfully allocated
   if (a == NULL) {
-    printf("Memory error. Unable to allocate memory for vector 'a'.\n");
-    exit(1);
+    fprintf(stderr, "Memory error. Unable to allocate memory for vector 'a'.\n");
+    exit(EXIT_FAILURE);
   }
   int* b = (int*)malloc(length*sizeof(int));
   if (b == NULL) {
-    printf("Memory error. Unable to allocate memory for vector 'b'.\n");
-    exit(1);
+    fprintf(stderr, "Memory error. Unable to allocate memory for vector 'b'.\n");
+    exit(EXIT_FAILURE);
   }
   int* c = (int*)malloc(length*sizeof(int));
   if (c == NULL) {
-    printf("Memory error. Unable to allocate memory for vector 'c'.\n");
-    exit(1);
+    fprintf(stderr, "Memory error. Unable to allocate memory for vector 'c'.\n");
+    exit(EXIT_FAILURE);
   }
 
   // Initialize a, b, and c.  We set a[i] = b[i] = i, and we set c[i] = 0
